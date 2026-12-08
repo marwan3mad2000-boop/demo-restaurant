@@ -1,3 +1,10 @@
+/* الصور متخزنة كنص base64 في ملفات .b64 - بنحولها لصور وقت التحميل */
+document.querySelectorAll('img[data-b64]').forEach(function (img) {
+  fetch(img.dataset.b64).then(function (r) { return r.text(); }).then(function (txt) {
+    img.src = 'data:image/webp;base64,' + txt.trim();
+  }).catch(function () { });
+});
+
 /* ====== إعدادات سريعة ====== */
 // بدّل رقم الواتساب برقم المطعم (بصيغة دولية من غير + أو أصفار في الأول)
 const WHATSAPP = "201015776031";
